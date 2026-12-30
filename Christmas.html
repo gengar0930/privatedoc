@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>A Christmas Letter</title>
+
+<style>
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  padding: 50px 16px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: radial-gradient(circle, #24513b, #09251c);
+  font-family: Georgia, "Noto Serif TC", serif;
+  color: #f5e7bd;
+}
+
+.card {
+  width: 100%;
+  max-width: 680px;
+  padding: 55px 65px;
+  text-align: center;
+  background: #123b2b;
+  border: 1px solid #c5a45e;
+  outline: 5px solid rgba(197,164,94,0.15);
+  box-shadow: 0 20px 60px #0008;
+  position: relative;
+}
+
+.star {
+  font-size: 36px;
+  color: #e8c878;
+}
+
+h1 {
+  font-size: 38px;
+  font-weight: normal;
+  letter-spacing: 3px;
+  margin: 12px 0;
+}
+
+.subtitle {
+  font-size: 12px;
+  letter-spacing: 5px;
+  color: #d9bc7a;
+  margin-bottom: 25px;
+}
+
+.tree {
+  font-size: 75px;
+  margin: 10px 0 25px;
+}
+
+.message {
+  display: none;
+  text-align: left;
+  font-size: 16px;
+  line-height: 2.2;
+  letter-spacing: 0.5px;
+  color: #f3e9d1;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  animation: fade 1s ease;
+  padding: 25px 5px;
+  border-top: 1px solid #a98d55;
+  border-bottom: 1px solid #a98d55;
+}
+
+button {
+  margin-top: 25px;
+  padding: 13px 35px;
+  background: transparent;
+  border: 1px solid #d9bc7a;
+  color: #f5e7bd;
+  font-size: 13px;
+  letter-spacing: 3px;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+button:hover {
+  background: #d9bc7a;
+  color: #123b2b;
+}
+
+.footer {
+  margin-top: 35px;
+  font-size: 11px;
+  letter-spacing: 4px;
+  color: #bba777;
+}
+
+.snow {
+  position: fixed;
+  top: -10px;
+  color: white;
+  opacity: 0.7;
+  animation: fall linear infinite;
+  pointer-events: none;
+}
+
+@keyframes fall {
+  to {
+    transform: translateY(110vh) rotate(360deg);
+  }
+}
+
+@keyframes fade {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (max-width: 600px) {
+  .card {
+    padding: 40px 25px;
+  }
+
+  h1 {
+    font-size: 29px;
+  }
+
+  .message {
+    font-size: 15px;
+    line-height: 2;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<div class="card">
+
+  <div class="star">✦</div>
+
+  <h1>Merry Christmas</h1>
+  <div class="subtitle">DECEMBER 25 · 2026</div>
+
+  <div class="tree">🎄</div>
+
+  <div id="message" class="message">
+很意外你會這麼快看到這個訊息，
+我預期你應該在反覆看我的卡片的時候慢慢注意到這個QRcode的。
+
+既然是隱藏訊息，當然要來講點真心話，
+這一年來的相處，我覺得至少有80次我覺得你跟我很像吧，
+比如我們的成長經歷、興趣、思考溝通能力跟我覺得最重要的愛吃的口味，
+我覺得找對象最重要的還是頻率要對，
+所以雖然還不知道你實際長怎樣，但我還是有80分信心覺得我們很適合交往，
+但其實也很擔心我說不定不是你的菜，總覺得你在看到我前就很喜歡我，
+會覺得這比較像是被戀愛濾鏡影響而看不清我其實長得很加西莫多，
+不過可以讓你放心的是我很喜歡你，你本人比照片裡還有魅力，而且我覺得如果你瘦下來會太性感，會害我覺得沒安全感，也許我應該定期送你巧克力，抓住你的胃才能抓住你的心。
+
+
+
+
+聖誕快樂！聖誕節當月都是聖誕節！
+
+  </div>
+
+  <button id="openBtn" onclick="openCard()">
+    OPEN YOUR LETTER
+  </button>
+
+  <div class="footer">A LETTER JUST FOR YOU</div>
+
+</div>
+
+<script>
+function openCard() {
+  document.getElementById("message").style.display = "block";
+  document.getElementById("openBtn").style.display = "none";
+}
+
+for (let i = 0; i < 45; i++) {
+  const snow = document.createElement("div");
+  snow.className = "snow";
+  snow.innerHTML = "❄";
+  snow.style.left = Math.random() * 100 + "vw";
+  snow.style.fontSize = (8 + Math.random() * 15) + "px";
+  snow.style.animationDuration = (5 + Math.random() * 10) + "s";
+  snow.style.animationDelay = Math.random() * 10 + "s";
+  document.body.appendChild(snow);
+}
+</script>
+
+</body>
+</html>
